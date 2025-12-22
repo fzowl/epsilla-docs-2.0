@@ -39,20 +39,6 @@ Contextualized embeddings capture both local chunk details and global document c
 - Output formats: float, int8, uint8, binary, ubinary
 - Max 1,000 inputs, 120K tokens, 16K chunks per request
 
-### Multimodal Embedding Models
-
-Multimodal embeddings support text-based content (image support requires additional libraries in self-hosted deployments).
-
-| Name                      | Dimensions | Features                    |
-| ------------------------- | ---------- | --------------------------- |
-| **voyage-multimodal-3**   | 1024       | Text embeddings, auto-truncate |
-
-**Key Features:**
-- Text-only support (image support coming soon)
-- Auto-truncation to context length
-- Context length: 32,000 tokens
-- Max 1,000 inputs, 320K tokens per request
-
 ## Automatic API Routing
 
 Epsilla automatically routes to the appropriate Voyage AI API based on the model name you specify:
@@ -99,7 +85,7 @@ status_code, response = client.db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-3"}
+        {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-3.5"}
     ]
 )
 
@@ -200,22 +186,6 @@ status_code, response = db.create_table(
     ],
     indices=[
         {"name": "Index", "field": "Doc", "model": "voyage-context-3"}
-    ]
-)
-```
-
-### Example: Using Multimodal Embeddings
-
-```python
-# Create table with multimodal embeddings (text-only)
-status_code, response = db.create_table(
-    table_name="MyMultimodalTable",
-    table_fields=[
-        {"name": "ID", "dataType": "INT", "primaryKey": True},
-        {"name": "Doc", "dataType": "STRING"}
-    ],
-    indices=[
-        {"name": "Index", "field": "Doc", "model": "voyage-multimodal-3"}
     ]
 )
 ```
