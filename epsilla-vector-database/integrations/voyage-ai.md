@@ -1,37 +1,45 @@
-# Voyage AI
+# VoyageAI by MongoDB
 
-On Epsilla Cloud, you can enable Voyage AI integration by providing your Voyage AI API key (we securely manage your keys using AWS KMS):
+On Epsilla Cloud, you can enable VoyageAI by MongoDB integration by providing your VoyageAI by MongoDB API key (we securely manage your keys using AWS KMS):
 
 <figure><img src="../../.gitbook/assets/Screenshot 2024-05-18 at 8.52.45 AM.png" alt=""><figcaption></figcaption></figure>
 
 ## Embeddings
 
-Epsilla integrates with Voyage AI with the following embedding models:
+Epsilla integrates with VoyageAI by MongoDB with the following embedding models:
 
 ### Standard Embedding Models
 
-| Name                                 | Dimensions          | Type     |
-| ------------------------------------ | ------------------- | -------- |
-| **voyageai/voyage-3.5**              | 1024 (configurable) | Standard |
-| **voyageai/voyage-3.5-lite**         | 1024 (configurable) | Standard |
-| **voyageai/voyage-3**                | 1024                | Standard |
-| **voyageai/voyage-3-lite**           | 512                 | Standard |
-| **voyageai/voyage-large-2**          | 1536                | Standard |
-| **voyageai/voyage-2**                | 1024                | Standard |
-| **voyageai/voyage-code-2**           | 1536                | Standard |
-| **voyageai/voyage-lite-02-instruct** | 1024                | Standard |
+| Name                                 | Dimensions          | Status  |
+| ------------------------------------ | ------------------- | ------- |
+| **voyageai/voyage-4-large**          | 1024 (configurable) | Current |
+| **voyageai/voyage-4**                | 1024 (configurable) | Current |
+| **voyageai/voyage-4-lite**           | 1024 (configurable) | Current |
+| **voyageai/voyage-code-4**           | 1024 (configurable) | Current |
+| **voyageai/voyage-finance-2**        | 1024                | Current |
+| **voyageai/voyage-law-2**            | 1024                | Current |
+| **voyageai/voyage-3-large**          | 1024 (configurable) | Legacy  |
+| **voyageai/voyage-3.5**              | 1024 (configurable) | Legacy  |
+| **voyageai/voyage-3.5-lite**         | 1024 (configurable) | Legacy  |
+| **voyageai/voyage-code-3**           | 1024 (configurable) | Legacy  |
+| **voyageai/voyage-3**                | 1024                | Legacy  |
+| **voyageai/voyage-3-lite**           | 512                 | Legacy  |
+| **voyageai/voyage-multilingual-2**   | 1024                | Legacy  |
+| **voyageai/voyage-large-2**          | 1536                | Legacy  |
+| **voyageai/voyage-2**                | 1024                | Legacy  |
 
 {% hint style="info" %}
-**voyage-3.5** and **voyage-3.5-lite** support configurable dimensions: 2048, 1024 (default), 512, and 256. They also support multiple quantization options (int8, uint8, binary, ubinary) for optimized storage and performance.
+The **voyage-4** family — **voyage-4-large**, **voyage-4**, **voyage-4-lite**, **voyage-code-4** — plus **voyage-3-large**, **voyage-3.5**, **voyage-3.5-lite**, and **voyage-code-3** support configurable dimensions: 2048, 1024 (default), 512, and 256. They also support multiple quantization options (int8, uint8, binary, ubinary) for optimized storage and performance.
 {% endhint %}
 
 ### Contextualized Embedding Models
 
 Contextualized embeddings capture both local chunk details and global document context for improved retrieval accuracy.
 
-| Name                      | Dimensions          | Features                                   |
-| ------------------------- | ------------------- | ------------------------------------------ |
-| **voyage-context-3**      | 1024 (configurable) | Context-aware, dimension reduction support |
+| Name                      | Dimensions          | Status  | Features                                   |
+| ------------------------- | ------------------- | ------- | ------------------------------------------ |
+| **voyage-context-4**      | 1024 (configurable) | Current | Context-aware, dimension reduction support |
+| **voyage-context-3**      | 1024 (configurable) | Legacy  | Context-aware, dimension reduction support |
 
 **Key Features:**
 - Captures both local and global context
@@ -43,9 +51,10 @@ Contextualized embeddings capture both local chunk details and global document c
 
 Multimodal embeddings support text-based content (image support requires additional libraries in self-hosted deployments).
 
-| Name                      | Dimensions | Features                    |
-| ------------------------- | ---------- | --------------------------- |
-| **voyage-multimodal-3**   | 1024       | Text embeddings, auto-truncate |
+| Name                       | Dimensions          | Status  | Features                       |
+| -------------------------- | ------------------- | ------- | ------------------------------ |
+| **voyage-multimodal-3.5**  | 1024 (configurable) | Current | Text embeddings, auto-truncate |
+| **voyage-multimodal-3**    | 1024                | Legacy  | Text embeddings, auto-truncate |
 
 **Key Features:**
 - Text-only support (image support coming soon)
@@ -55,9 +64,9 @@ Multimodal embeddings support text-based content (image support requires additio
 
 ## Automatic API Routing
 
-Epsilla automatically routes to the appropriate Voyage AI API based on the model name you specify:
+Epsilla automatically routes to the appropriate VoyageAI by MongoDB API based on the model name you specify:
 
-- Models containing `voyage-context` → Contextualized Embeddings API
+- Models containing `voyage-context` → Contextualized Embeddings API (`contextualized_embed`)
 - Models containing `voyage-multimodal` → Multimodal Embeddings API
 - All other models → Standard Embeddings API
 
@@ -67,7 +76,7 @@ Epsilla automatically routes to the appropriate Voyage AI API based on the model
 
 For Epsilla open source vector db, you just need to add a header in the data ingestion and semantic search queries [like this](../embeddings.md#voyage-ai-embedding).
 
-Then you can start using the voyageai embedding models during vector table schema creation:
+Then you can start using the VoyageAI by MongoDB embedding models during vector table schema creation:
 
 <figure><img src="../../.gitbook/assets/Screenshot 2024-01-31 at 12.10.07 PM.png" alt=""><figcaption></figcaption></figure>
 
@@ -91,7 +100,7 @@ client = vectordb.Client(
 client.load_db(db_name="MyDB", db_path="/tmp/epsilla")
 client.use_db(db_name="MyDB")
 
-# Create table with VoyageAI embeddings
+# Create table with VoyageAI by MongoDB embeddings
 status_code, response = client.db.create_table(
     table_name="KnowledgeBase",
     table_fields=[
@@ -99,7 +108,7 @@ status_code, response = client.db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-3"}
+        {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-4"}
     ]
 )
 
@@ -147,14 +156,14 @@ const client = new EpsillaDB({
 await client.loadDB('MyDB', '/tmp/epsilla');
 await client.useDB('MyDB');
 
-// Create table with VoyageAI embeddings
+// Create table with VoyageAI by MongoDB embeddings
 await client.createTable('KnowledgeBase',
   [
     {"name": "ID", "dataType": "INT", "primaryKey": true},
     {"name": "Doc", "dataType": "STRING"}
   ],
   [
-    {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-3"}
+    {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-4"}
   ]
 );
 
@@ -199,10 +208,14 @@ status_code, response = db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "Index", "field": "Doc", "model": "voyage-context-3"}
+        {"name": "Index", "field": "Doc", "model": "voyage-context-4"}
     ]
 )
 ```
+
+{% hint style="info" %}
+When a `voyage-context` model is used, Epsilla calls the VoyageAI by MongoDB `contextualized_embed` API with a `list[str]` `inputs` argument, `enable_auto_chunking=True`, and `chunk_size=32000`. Auto-chunking splits each document into contextualized chunks server-side, so you can pass full documents without pre-chunking. With `enable_auto_chunking=True` the inputs must be a flat list of document strings and `input_type` is set to `"document"`.
+{% endhint %}
 
 ### Example: Using Multimodal Embeddings
 
@@ -215,13 +228,13 @@ status_code, response = db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "Index", "field": "Doc", "model": "voyage-multimodal-3"}
+        {"name": "Index", "field": "Doc", "model": "voyage-multimodal-3.5"}
     ]
 )
 ```
 
 ## Learn More
 
-- [VoyageAI Contextualized Embeddings Documentation](https://docs.voyageai.com/docs/contextualized-chunk-embeddings)
-- [VoyageAI Multimodal Embeddings Documentation](https://docs.voyageai.com/docs/multimodal-embeddings)
-- [VoyageAI API Reference](https://docs.voyageai.com/reference)
+- [VoyageAI by MongoDB Contextualized Embeddings Documentation](https://docs.voyageai.com/docs/contextualized-chunk-embeddings)
+- [VoyageAI by MongoDB Multimodal Embeddings Documentation](https://docs.voyageai.com/docs/multimodal-embeddings)
+- [VoyageAI by MongoDB API Reference](https://docs.voyageai.com/reference)
