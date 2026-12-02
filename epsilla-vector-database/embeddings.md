@@ -290,18 +290,34 @@ await db.createTable(
 
 Epsilla supports these VoyageAI embedding models (learn more about Voyage AI embedding at [https://www.voyageai.com/](https://www.voyageai.com/)):
 
-| Name                                 | Dimensions |
-| ------------------------------------ | ---------- |
-| **voyageai/voyage-large-2**          | 1536       |
-| **voyageai/voyage-code-2**           | 1536       |
-| **voyageai/voyage-2**                | 1024       |
-| **voyageai/voyage-02**               | 1024       |
-| **voyageai/voyage-law-2**            | 1024       |
-| **voyageai/voyage-finance-2**        | 1024       |
-| **voyageai/voyage-multilingual-2**   | 1024       |
-| **voyageai/voyage-lite-02-instruct** | 1024       |
-| **voyageai/voyage-3**                | 1024       |
-| **voyageai/voyage-3-lite**           | 512        |
+| Name                                 | Dimensions          |
+| ------------------------------------ | ------------------- |
+| **voyageai/voyage-4-large**          | 1024 (configurable) |
+| **voyageai/voyage-4**                | 1024 (configurable) |
+| **voyageai/voyage-4-lite**           | 1024 (configurable) |
+| **voyageai/voyage-code-4**           | 1024 (configurable) |
+| **voyageai/voyage-3.5**              | 1024 (configurable) |
+| **voyageai/voyage-3.5-lite**         | 1024 (configurable) |
+| **voyageai/voyage-3-large**          | 1024 (configurable) |
+| **voyageai/voyage-code-3**           | 1024 (configurable) |
+| **voyageai/voyage-3**                | 1024                |
+| **voyageai/voyage-3-lite**           | 512                 |
+| **voyageai/voyage-large-2**          | 1536                |
+| **voyageai/voyage-code-2**           | 1536                |
+| **voyageai/voyage-2**                | 1024                |
+| **voyageai/voyage-02**               | 1024                |
+| **voyageai/voyage-law-2**            | 1024                |
+| **voyageai/voyage-finance-2**        | 1024                |
+| **voyageai/voyage-multilingual-2**   | 1024                |
+| **voyageai/voyage-lite-02-instruct** | 1024                |
+| **voyage-context-4**                 | 1024 (configurable) |
+| **voyage-context-3**                 | 1024 (configurable) |
+| **voyage-multimodal-3.5**            | 1024 (configurable) |
+| **voyage-multimodal-3**              | 1024                |
+
+{% hint style="info" %}
+The **voyage-4** family is the current generation. **voyage-context-\*** models produce contextualized embeddings and **voyage-multimodal-\*** models produce multimodal embeddings; Epsilla routes to the right Voyage AI API automatically based on the model name. See the [Voyage AI integration page](integrations/voyage-ai.md) for details, configurable dimensions, and per-model limits.
+{% endhint %}
 
 When using Voyage AI embedding on Docker, make sure provide the **X-VoyageAI-API-Key** header when connecting to the vector database:
 
@@ -341,7 +357,7 @@ And use the embedding model when defining the index:
 status_code, response = db.create_table(
     ...
     indices=[
-        {"name": "Index", "field": "Doc", "model": "voyageai/voyage-02"}
+        {"name": "Index", "field": "Doc", "model": "voyageai/voyage-4"}
     ]
 )
 ```
@@ -352,7 +368,7 @@ status_code, response = db.create_table(
 await db.createTable(
   ...
   [
-    {"name": "Index", "field": "Doc", "model": "voyageai/voyage-02"}
+    {"name": "Index", "field": "Doc", "model": "voyageai/voyage-4"}
   ]
 );
 ```

@@ -12,46 +12,66 @@ Epsilla integrates with Voyage AI with the following embedding models:
 
 | Name                                 | Dimensions          | Type     |
 | ------------------------------------ | ------------------- | -------- |
+| **voyageai/voyage-4-large**          | 1024 (configurable) | Standard |
+| **voyageai/voyage-4**                | 1024 (configurable) | Standard |
+| **voyageai/voyage-4-lite**           | 1024 (configurable) | Standard |
+| **voyageai/voyage-code-4**           | 1024 (configurable) | Standard |
+| **voyageai/voyage-finance-2**        | 1024                | Standard |
+| **voyageai/voyage-law-2**            | 1024                | Standard |
 | **voyageai/voyage-3.5**              | 1024 (configurable) | Standard |
 | **voyageai/voyage-3.5-lite**         | 1024 (configurable) | Standard |
+| **voyageai/voyage-3-large**          | 1024 (configurable) | Standard |
+| **voyageai/voyage-code-3**           | 1024 (configurable) | Standard |
 | **voyageai/voyage-3**                | 1024                | Standard |
 | **voyageai/voyage-3-lite**           | 512                 | Standard |
+| **voyageai/voyage-multilingual-2**   | 1024                | Standard |
 | **voyageai/voyage-large-2**          | 1536                | Standard |
 | **voyageai/voyage-2**                | 1024                | Standard |
 | **voyageai/voyage-code-2**           | 1536                | Standard |
 | **voyageai/voyage-lite-02-instruct** | 1024                | Standard |
 
 {% hint style="info" %}
-**voyage-3.5** and **voyage-3.5-lite** support configurable dimensions: 2048, 1024 (default), 512, and 256. They also support multiple quantization options (int8, uint8, binary, ubinary) for optimized storage and performance.
+The **voyage-4** family (**voyage-4-large**, **voyage-4**, **voyage-4-lite**, **voyage-code-4**) is the current generation and is recommended for new tables. The older models remain available for existing tables.
+{% endhint %}
+
+{% hint style="info" %}
+**voyage-4-large**, **voyage-4**, **voyage-4-lite**, **voyage-code-4**, **voyage-3-large**, **voyage-3.5**, **voyage-3.5-lite**, and **voyage-code-3** support configurable dimensions: 2048, 1024 (default), 512, and 256. They also support multiple quantization options (int8, uint8, binary, ubinary) for optimized storage and performance.
 {% endhint %}
 
 ### Contextualized Embedding Models
 
 Contextualized embeddings capture both local chunk details and global document context for improved retrieval accuracy.
 
-| Name                      | Dimensions          | Features                                   |
-| ------------------------- | ------------------- | ------------------------------------------ |
-| **voyage-context-3**      | 1024 (configurable) | Context-aware, dimension reduction support |
+| Name                      | Dimensions          | Features                                            |
+| ------------------------- | ------------------- | -------------------------------------------------- |
+| **voyage-context-4**      | 1024 (configurable) | Current — context-aware, dimension reduction support |
+| **voyage-context-3**      | 1024 (configurable) | Legacy — context-aware, dimension reduction support  |
 
 **Key Features:**
 - Captures both local and global context
 - Dimension reduction: 256, 512, 1024, 2048
 - Output formats: float, int8, uint8, binary, ubinary
-- Max 1,000 inputs, 120K tokens, 16K chunks per request
+- Max 1,000 inputs, 120K tokens, 16K chunks per request, 32K tokens per chunk
+
+{% hint style="info" %}
+**How Epsilla uses contextualized embeddings.** When Epsilla generates embeddings automatically for a `STRING` field, each input string is embedded as its own independent document — it resolves to exactly one chunk and one vector, so results map one-to-one back to your records. Cross-input contextualization (embedding several inputs together so each one is influenced by the others in the same batch) is intentionally not applied, because the inputs Epsilla batches together are unrelated records rather than chunks of a single document. On the query/retrieval side, inputs are sent with `input_type="query"` and are never auto-chunked.
+{% endhint %}
 
 ### Multimodal Embedding Models
 
 Multimodal embeddings support text-based content (image support requires additional libraries in self-hosted deployments).
 
-| Name                      | Dimensions | Features                    |
-| ------------------------- | ---------- | --------------------------- |
-| **voyage-multimodal-3**   | 1024       | Text embeddings, auto-truncate |
+| Name                        | Dimensions          | Features                                       |
+| --------------------------- | ------------------- | ---------------------------------------------- |
+| **voyage-multimodal-3.5**   | 1024 (configurable) | Current — text embeddings, auto-truncate       |
+| **voyage-multimodal-3**     | 1024                | Legacy — text embeddings, auto-truncate        |
 
 **Key Features:**
-- Text-only support (image support coming soon)
+- Text embeddings within Epsilla (image/video inputs require additional libraries in self-hosted deployments)
 - Auto-truncation to context length
 - Context length: 32,000 tokens
 - Max 1,000 inputs, 320K tokens per request
+- **voyage-multimodal-3.5** supports configurable dimensions: 2048, 1024 (default), 512, and 256
 
 ## Automatic API Routing
 
@@ -99,7 +119,7 @@ status_code, response = client.db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-3"}
+        {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-4"}
     ]
 )
 
@@ -154,7 +174,7 @@ await client.createTable('KnowledgeBase',
     {"name": "Doc", "dataType": "STRING"}
   ],
   [
-    {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-3"}
+    {"name": "DocIndex", "field": "Doc", "model": "voyageai/voyage-4"}
   ]
 );
 
@@ -199,7 +219,7 @@ status_code, response = db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "Index", "field": "Doc", "model": "voyage-context-3"}
+        {"name": "Index", "field": "Doc", "model": "voyage-context-4"}
     ]
 )
 ```
@@ -215,7 +235,7 @@ status_code, response = db.create_table(
         {"name": "Doc", "dataType": "STRING"}
     ],
     indices=[
-        {"name": "Index", "field": "Doc", "model": "voyage-multimodal-3"}
+        {"name": "Index", "field": "Doc", "model": "voyage-multimodal-3.5"}
     ]
 )
 ```
