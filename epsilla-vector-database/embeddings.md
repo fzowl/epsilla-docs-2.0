@@ -286,24 +286,22 @@ await db.createTable(
 {% endtab %}
 {% endtabs %}
 
-## Voyage AI Embedding
+## VoyageAI by MongoDB Embedding
 
-Epsilla supports these VoyageAI embedding models (learn more about Voyage AI embedding at [https://www.voyageai.com/](https://www.voyageai.com/)):
+Epsilla supports these VoyageAI by MongoDB embedding models (learn more about VoyageAI by MongoDB embedding at [https://www.voyageai.com/](https://www.voyageai.com/)):
 
-| Name                                 | Dimensions |
-| ------------------------------------ | ---------- |
-| **voyageai/voyage-large-2**          | 1536       |
-| **voyageai/voyage-code-2**           | 1536       |
-| **voyageai/voyage-2**                | 1024       |
-| **voyageai/voyage-02**               | 1024       |
-| **voyageai/voyage-law-2**            | 1024       |
-| **voyageai/voyage-finance-2**        | 1024       |
-| **voyageai/voyage-multilingual-2**   | 1024       |
-| **voyageai/voyage-lite-02-instruct** | 1024       |
-| **voyageai/voyage-3**                | 1024       |
-| **voyageai/voyage-3-lite**           | 512        |
+| Name                          | Dimensions          |
+| ----------------------------- | ------------------- |
+| **voyageai/voyage-4-large**   | 1024 (configurable) |
+| **voyageai/voyage-4**         | 1024 (configurable) |
+| **voyageai/voyage-4-lite**    | 1024 (configurable) |
+| **voyageai/voyage-code-4**    | 1024 (configurable) |
+| **voyageai/voyage-finance-2** | 1024                |
+| **voyageai/voyage-law-2**     | 1024                |
 
-When using Voyage AI embedding on Docker, make sure provide the **X-VoyageAI-API-Key** header when connecting to the vector database:
+The **voyage-4** series supports configurable dimensions (2048, 1024 default, 512, 256) and quantization (int8, uint8, binary, ubinary). Legacy models (**voyage-3.5**, **voyage-3.5-lite**, **voyage-3-large**, **voyage-3**, **voyage-3-lite**, **voyage-code-3**, **voyage-2**, **voyage-large-2**, **voyage-code-2**, **voyage-multilingual-2**, **voyage-lite-02-instruct**) remain accessible, but the voyage-4 series is recommended for new workloads. See the [VoyageAI by MongoDB integration](integrations/voyage-ai.md) page for contextualized (**voyage-context-4**) and multimodal (**voyage-multimodal-3.5**) models.
+
+When using VoyageAI by MongoDB embedding on Docker, make sure provide the **X-VoyageAI-API-Key** header when connecting to the vector database:
 
 {% tabs %}
 {% tab title="Python" %}
@@ -311,7 +309,7 @@ When using Voyage AI embedding on Docker, make sure provide the **X-VoyageAI-API
 db = vectordb.Client(
     ...
     headers={
-        "X-VoyageAI-API-Key": <Your Voyage AI API key here>
+        "X-VoyageAI-API-Key": <Your VoyageAI by MongoDB API key here>
     }
 )
 ```
@@ -322,7 +320,7 @@ db = vectordb.Client(
 const db = new epsillajs.EpsillaDB({
     ...
     headers: {
-        "X-VoyageAI-API-Key": <Your Voyage AI API key here>
+        "X-VoyageAI-API-Key": <Your VoyageAI by MongoDB API key here>
     }
 });
 ```
@@ -330,7 +328,7 @@ const db = new epsillajs.EpsillaDB({
 {% endtabs %}
 
 {% hint style="info" %}
-If you are using Epsilla Cloud, make sure to add [VoyageAI integration](integrations/voyage-ai.md) instead of passing the header.
+If you are using Epsilla Cloud, make sure to add [VoyageAI by MongoDB integration](integrations/voyage-ai.md) instead of passing the header.
 {% endhint %}
 
 And use the embedding model when defining the index:
@@ -341,7 +339,7 @@ And use the embedding model when defining the index:
 status_code, response = db.create_table(
     ...
     indices=[
-        {"name": "Index", "field": "Doc", "model": "voyageai/voyage-02"}
+        {"name": "Index", "field": "Doc", "model": "voyageai/voyage-4"}
     ]
 )
 ```
@@ -352,7 +350,7 @@ status_code, response = db.create_table(
 await db.createTable(
   ...
   [
-    {"name": "Index", "field": "Doc", "model": "voyageai/voyage-02"}
+    {"name": "Index", "field": "Doc", "model": "voyageai/voyage-4"}
   ]
 );
 ```

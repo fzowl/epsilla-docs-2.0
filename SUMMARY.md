@@ -38,7 +38,7 @@
   * [OpenAI](epsilla-vector-database/integrations/openai.md)
   * [Mistral AI](epsilla-vector-database/integrations/mistral-ai.md)
   * [Jina AI](epsilla-vector-database/integrations/jina-ai.md)
-  * [Voyage AI](epsilla-vector-database/integrations/voyage-ai.md)
+  * [VoyageAI by MongoDB](epsilla-vector-database/integrations/voyage-ai.md)
   * [Mixedbread AI](epsilla-vector-database/integrations/mixedbread-ai.md)
   * [Nomic AI](epsilla-vector-database/integrations/nomic-ai.md)
 * [Roadmap](epsilla-vector-database/roadmap.md)
